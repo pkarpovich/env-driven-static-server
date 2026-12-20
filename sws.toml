@@ -1,0 +1,16 @@
+# The built-in cache headers keep index.html for a day, so browsers load a stale bundle after a deploy.
+[general]
+cache-control-headers = false
+
+[advanced]
+
+[[advanced.headers]]
+source = "**"
+[advanced.headers.headers]
+Cache-Control = "no-cache"
+
+# Vite puts hashed bundles here, a new build gets new file names.
+[[advanced.headers]]
+source = "/assets/**"
+[advanced.headers.headers]
+Cache-Control = "max-age=31536000, immutable"
